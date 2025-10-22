@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand palette from Figma */
+  --color-primary: #2076FF; /* buttons, links */
+  --color-accent: #F77E53; /* orange accent */
+  --color-dark: #101130; /* headings */
+  --color-muted: #606176; /* body text */
+
+  --background: #ffffff;
+  --foreground: var(--color-dark);
+
+  /* font variables wired from layout.tsx */
+  --font-inter: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI,
+    Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  --font-exo: Exo, var(--font-inter);
+  --font-roboto: Roboto, var(--font-inter);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-dark: var(--color-dark);
+  --color-muted: var(--color-muted);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-exo);
+  --font-body: var(--font-roboto);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
